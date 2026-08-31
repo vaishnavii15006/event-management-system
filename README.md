@@ -1,4 +1,4 @@
-Memora -An Event Management System
+# Memora - An Event Management System
 
 A full-stack Event Management System built using the **MERN Stack**. The application enables users to browse events, explore galleries, submit inquiries, and securely authenticate, while providing administrators with a dashboard to manage events, gallery images, and user interactions.
 
@@ -256,20 +256,19 @@ POST /contact
 
 ### Login Page
 
-<img width="1920" alt="Login" src="https://github.com/user-attachments/assets/3eeece1c-85ae-4998-98d9-51c694355fde" />
+<img width="1917" height="926" alt="image" src="https://github.com/user-attachments/assets/a0cde068-f6b1-40d3-bd65-31c040192118" />
 
 ### Events Page
 
-<img width="1920" alt="Events" src="https://github.com/user-attachments/assets/e37415fd-a70c-4003-a94d-d14b2cf53dd3" />
+<img width="1906" height="928" alt="image" src="https://github.com/user-attachments/assets/82b9722c-701c-4339-994f-063efcd2438c" />
 
 ### Gallery
 
-<img width="1920" alt="Gallery" src="https://github.com/user-attachments/assets/29f72f5d-974c-4a6c-9ad3-772aa75fcd40" />
+<img width="1910" height="923" alt="image" src="https://github.com/user-attachments/assets/61629cfe-7978-4c1c-ba4a-91cf3914fca9" />
 
 ### Admin Dashboard
 
-<img width="1920" alt="Dashboard" src="https://github.com/user-attachments/assets/d13831b7-26dc-4c1a-8665-d8c82b4382b1" />
-
+<img width="1906" height="928" alt="image" src="https://github.com/user-attachments/assets/86dd9854-9355-4738-8461-74df743e9b80" />
 
 
 ## Future Enhancements
