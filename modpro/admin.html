@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Memora Events</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .admin-login-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.4);
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            color: #f8fafc;
+        }
+
+        .admin-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .admin-login-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #f8fafc;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .admin-login-input:focus {
+            border-color: #38bdf8;
+        }
+
+        .admin-login-button {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 20px;
+            width: 100%;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .admin-login-button:hover {
+            background: linear-gradient(135deg, #0369a1, #075985);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-card">
+        <div class="admin-icon">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">Admin Portal</h2>
+        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 25px;">Enter administrator credentials to manage events & gallery</p>
+
+        <form id="adminLoginForm">
+            <input class="admin-login-input" type="text" id="adminIdentifier" placeholder="Email or Username (e.g. vaishnavi@gmail.com)" required>
+            <input class="admin-login-input" type="password" id="adminPassword" placeholder="Password (e.g. 1503)" required>
+            <button type="submit" id="adminSubmitBtn" class="admin-login-button">
+                <span>Access Dashboard</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <p style="margin-top: 25px; font-size: 13px; color: #64748b;">
+            <a href="index.html" style="color: #38bdf8; text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> Return to Main Website
+            </a>
+        </p>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminLoginForm = document.getElementById('adminLoginForm');
+            const submitBtn = document.getElementById('adminSubmitBtn');
+
+            adminLoginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const identifier = document.getElementById('adminIdentifier').value.trim();
+                const password = document.getElementById('adminPassword').value;
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+
+                try {
+                    const response = await fetch(`${API_BASE}/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ identifier, password })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        showToast('Admin verified successfully!', 'success');
+                        localStorage.setItem('currentUser', JSON.stringify(result.data));
+                        sessionStorage.setItem('loggedInUser', result.data.username || 'Admin');
+                        sessionStorage.setItem('adminAuthenticated', 'true');
+
+                        setTimeout(() => {
+                            window.location.href = 'admin_dashboard.html';
+                        }, 1000);
+                    } else {
+                        // Fallback check for offline default credentials
+                        if (identifier.toLowerCase() === 'vaishnavi@gmail.com' && password === '1503') {
+                            showToast('Admin verified (Local Mode)!', 'success');
+                            sessionStorage.setItem('adminAuthenticated', 'true');
+                            setTimeout(() => { window.location.href = 'admin_dashboard.html'; }, 800);
+                        } else {
+                            showToast(result.message || 'Invalid admin credentials', 'error');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<span>Access Dashboard</span> <i class="fas fa-arrow-right"></i>';
+                        }
+                    }
+                } catch (err) {
+                    if (identifier.toLowerCase() === 'vaishnavi@gmail.com' && password === '1503') {
+                        showToast('Admin verified (Offline Mode)!', 'success');
+                        sessionStorage.setItem('adminAuthenticated', 'true');
+                        setTimeout(() => { window.location.href = 'admin_dashboard.html'; }, 800);
+                    } else {
+                        showToast('Server connection error. Make sure backend is running.', 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<span>Access Dashboard</span> <i class="fas fa-arrow-right"></i>';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

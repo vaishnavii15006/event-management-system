@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Memora Events</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="signup-login-body">
+    <div class="signup-login-container">
+        <div class="signup-login-form-container">
+            <h2 class="signup-login-h2">Welcome Back</h2>
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Sign in to your Memora Events account</p>
+          
+            <form id="loginForm" class="signup-login-form">
+                <div class="signup-login-input-container">
+                    <i class="fas fa-envelope icon"></i>
+                    <input type="text" id="loginIdentifier" placeholder=" " required>
+                    <label for="loginIdentifier">Email or Username</label>
+                </div>
+                <div class="signup-login-input-container">
+                    <i class="fas fa-lock icon"></i>
+                    <input type="password" id="loginPassword" placeholder=" " required>
+                    <label for="loginPassword">Password</label>
+                </div>
+                <button type="submit" id="loginSubmitBtn" class="signup-login-button">
+                    <span>Login</span>
+                </button>
+                <p class="signup-login-p" style="text-align: right; margin-top: 10px;">
+                    <a href="forgot-password.html" class="signup-login-a">Forgot Password?</a>
+                </p>
+                <p class="signup-login-p" style="margin-top: 25px;">
+                    Don't have an account? <a href="signup.html" class="signup-login-a">Create an account</a>
+                </p>
+                <p class="signup-login-p" style="margin-top: 10px;">
+                    <a href="index.html" style="color: #64748b; text-decoration: none; font-size: 13px;">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </p>
+            </form>
+        </div>
+        <div class="signup-login-img-container">
+            <img src="home1.jpg" alt="Login Banner" class="signup-login-img">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.querySelector('#loginForm');
+            const submitBtn = document.querySelector('#loginSubmitBtn');
+
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const identifier = document.querySelector('#loginIdentifier').value.trim();
+                const password = document.querySelector('#loginPassword').value;
+
+                if (!identifier || !password) {
+                    showToast('Please enter your email/username and password', 'error');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+                try {
+                    const response = await fetch(`${API_BASE}/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ identifier, password })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        showToast(result.message || 'Login successful!', 'success');
+                        
+                        // Save session
+                        localStorage.setItem('currentUser', JSON.stringify(result.data));
+                        sessionStorage.setItem('loggedInUser', result.data.username || result.data.email);
+
+                        setTimeout(() => {
+                            if (result.data.role === 'admin') {
+                                window.location.href = 'admin_dashboard.html';
+                            } else {
+                                window.location.href = 'index.html';
+                            }
+                        }, 1000);
+                    } else {
+                        showToast(result.message || result.error || 'Login failed. Please check your credentials.', 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Login';
+                    }
+                } catch (error) {
+                    console.error('Login Network Error:', error);
+                    showToast('Unable to connect to backend server. Make sure server is running on port 4000.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Login';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

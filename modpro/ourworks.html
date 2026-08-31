@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Works & Event Recaps | Memora Events</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- header section starts  -->
+    <header class="header">
+        <a href="index.html" class="logo"><span>M</span>emora </a>
+
+        <nav class="navbar">
+            <a href="index.html#home">home</a>
+            <a href="index.html#service">service</a>
+            <a href="index.html#about">about</a>
+            <a href="index.html#gallery">gallery</a>
+            <a href="index.html#price">price</a>
+            <a href="index.html#contact">contact</a>
+            <a href="ourworks.html" style="color: var(--theme-color);">our works</a>
+            <a href="login.html">login</a>
+            <a href="admin.html">admin</a>
+        </nav>
+
+        <div id="menu-bars" class="fas fa-bars"></div>
+    </header>
+
+    <!-- our works section starts  -->
+    <section class="about" style="padding-top: 10rem;" id="about">
+        <h1 class="heading">Our <span>Portfolio</span> & Recaps</h1>
+
+        <!-- Container for dynamic events loaded from MongoDB Atlas -->
+        <h2 class="heading" style="font-size: 2.2rem; margin-top: 2rem;"><span>Live</span> Events from MongoDB Atlas</h2>
+        <div id="dynamicEventsContainer" class="dynamic-events-grid" style="margin-bottom: 5rem;">
+            <div style="grid-column: 1/-1; text-align: center; color: #aaa; font-size: 1.5rem; padding: 20px;">
+                <i class="fas fa-spinner fa-spin"></i> Loading live events...
+            </div>
+        </div>
+
+        <h2 class="heading" style="font-size: 2.2rem; margin-top: 4rem;"><span>Signature</span> Highlights</h2>
+
+        <!-- Event 1 -->
+        <div class="row">
+            <div class="image">
+                <img src="event5.jpg" alt="AI Horizons" onerror="this.src='home1.jpg'" />
+            </div>
+            <div class="content">
+                <h3>AI Horizons Summit</h3>
+                <p>
+                    On June 10th at University Campus Delhi, we hosted the "AI Horizons" workshop, welcoming AI enthusiasts and professionals for an immersive day of learning. Covering basics to advanced topics like machine learning and deep learning, attendees engaged in hands-on experiences with neural networks, alongside sessions on natural language processing and computer vision.
+                </p>
+            </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="row">
+            <div class="image">
+                <img src="oeve.jpeg" alt="Wedding Extravaganza" onerror="this.src='home2.jpg'" />
+            </div>
+            <div class="content">
+                <h3>Wedding Extravaganza</h3>
+                <p>
+                    On October 15th, at the Crystal Ballroom, we hosted an enchanting wedding. The day began with a picturesque outdoor ceremony in the gardens, featuring cascading pastel florals and heartfelt vows. The grand ballroom reception, adorned with a stunning chandelier and rustic-chic décor, delighted guests with gourmet dining and fireworks.
+                </p>
+            </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="row">
+            <div class="image">
+                <img src="meve.jpeg" alt="The Enchanted Magic Show" onerror="this.src='home3.jpg'" />
+            </div>
+            <div class="content">
+                <h3>The Enchanted Magic Show</h3>
+                <p>
+                    On February 10th, at the Grand Oak Theater, we organized a captivating magic show. The evening began with guests entering a grand foyer adorned with twinkling fairy lights, setting the stage for wonder. The magic show, featuring dazzling tricks and illusions by a world-renowned magician, left the audience in awe.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer section starts  -->
+    <section class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>branches</h3>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> bangalore </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> hyderabad </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> delhi </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> chennai </a>
+            </div>
+
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="index.html#home"> <i class="fas fa-arrow-right"></i> home </a>
+                <a href="index.html#service"> <i class="fas fa-arrow-right"></i> service </a>
+                <a href="index.html#gallery"> <i class="fas fa-arrow-right"></i> gallery </a>
+                <a href="ourworks.html"> <i class="fas fa-arrow-right"></i> our works </a>
+                <a href="admin.html"> <i class="fas fa-arrow-right"></i> admin </a>
+            </div>
+
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="#"> <i class="fas fa-phone"></i> +123-456-7890 </a>
+                <a href="#"> <i class="fas fa-envelope"></i> contact@memoraevents.com </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> Bangalore, India </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="theme-toggler">
+        <div class="toggle-btn"><i class="fas fa-cog"></i></div>
+        <h3>choose color</h3>
+        <div class="buttons">
+            <div class="theme-btn" style="background: #3867d6"></div>
+            <div class="theme-btn" style="background: #e74c3c"></div>
+            <div class="theme-btn" style="background: #2ecc71"></div>
+            <div class="theme-btn" style="background: #f39c12"></div>
+            <div class="theme-btn" style="background: #9b59b6"></div>
+            <div class="theme-btn" style="background: #1abc9c"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadMongoDBEvents);
+
+        async function loadMongoDBEvents() {
+            const container = document.getElementById('dynamicEventsContainer');
+            try {
+                const res = await fetch(`${API_BASE}/event/get-all-events`);
+                const result = await res.json();
+
+                if (res.ok && result.success && result.data && result.data.length > 0) {
+                    container.innerHTML = result.data.map(ev => {
+                        const img = ev.image || 'home1.jpg';
+                        const location = ev.location || 'Bangalore';
+                        const dateStr = ev.start_date ? new Date(ev.start_date).toLocaleDateString() : 'Active Event';
+
+                        return `
+                            <div class="event-card">
+                                <img src="${img}" alt="${ev.event_name}" class="event-card-img" onerror="this.src='home1.jpg'">
+                                <div class="event-card-body">
+                                    <span class="event-card-tag">${ev.category || 'Special Event'}</span>
+                                    <h3 class="event-card-title">${ev.event_name}</h3>
+                                    <p class="event-card-desc">${ev.description || 'Curated and executed by Memora Events.'}</p>
+                                    <div class="event-card-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> ${location}</span>
+                                        <span><i class="fas fa-calendar"></i> ${dateStr}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; color: #94a3b8; font-size: 1.4rem; padding: 20px;">
+                            <p>No custom events added yet in MongoDB Atlas. Visit the <a href="admin.html" style="color:var(--theme-color);">Admin Dashboard</a> to add new events.</p>
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: #94a3b8; font-size: 1.4rem; padding: 20px;">
+                        <p>Enjoy our signature event recaps below.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+

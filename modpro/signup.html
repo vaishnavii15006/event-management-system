@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Memora Events</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="signup-login-body">
+    <div class="signup-login-container">
+        <div class="signup-login-form-container">
+            <h2 class="signup-login-h2">Create Account</h2>
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Join Memora Events to explore and book events</p>
+            
+            <form id="signupForm" class="signup-login-form">
+                <div class="signup-login-input-container">
+                    <i class="fas fa-user icon"></i>
+                    <input type="text" id="username" placeholder=" " required>
+                    <label for="username">Username</label>
+                </div>
+                <div class="signup-login-input-container">
+                    <i class="fas fa-envelope icon"></i>
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email">Email Address</label>
+                </div>
+                <div class="signup-login-input-container">
+                    <i class="fas fa-lock icon"></i>
+                    <input type="password" id="password" placeholder=" " required minlength="4">
+                    <label for="password">Password</label>
+                </div>
+                <div class="signup-login-input-container">
+                    <i class="fas fa-check-double icon"></i>
+                    <input type="password" id="confirmPassword" placeholder=" " required minlength="4">
+                    <label for="confirmPassword">Confirm Password</label>
+                </div>
+                <button type="submit" id="signupSubmitBtn" class="signup-login-button">
+                    <span>Sign Up</span>
+                </button>
+                <p class="signup-login-p">
+                    Already have an account? <a href="login.html" class="signup-login-a">Login here</a>
+                </p>
+                <p class="signup-login-p" style="margin-top: 10px;">
+                    <a href="index.html" style="color: #64748b; text-decoration: none; font-size: 13px;">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </p>
+            </form>
+        </div>
+        <div class="signup-login-img-container">
+            <img src="home1.jpg" alt="Signup Banner" class="signup-login-img">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.querySelector('#signupForm');
+            const submitBtn = document.querySelector('#signupSubmitBtn');
+
+            signupForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const username = document.querySelector('#username').value.trim();
+                const email = document.querySelector('#email').value.trim();
+                const password = document.querySelector('#password').value;
+                const confirmPassword = document.querySelector('#confirmPassword').value;
+
+                if (password !== confirmPassword) {
+                    showToast('Passwords do not match. Please re-enter.', 'error');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+
+                try {
+                    const response = await fetch(`${API_BASE}/auth/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username,
+                            email,
+                            password,
+                            confirm_password: confirmPassword
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        showToast('Account created successfully! Redirecting to login...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 1500);
+                    } else {
+                        showToast(result.message || result.error || 'Failed to register account', 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Sign Up';
+                    }
+                } catch (error) {
+                    console.error('Registration Network Error:', error);
+                    showToast('Could not reach backend server on port 4000.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Sign Up';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,519 @@
+{
+  "info": {
+    "name": "Memora Event Management API",
+    "_postman_id": "memora-events-api-v1",
+    "description": "Complete REST API collection for Memora Event Management System with MongoDB Atlas integration.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System Health",
+      "item": [
+        {
+          "name": "Root Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"confirm_password\": \"password123\",\n  \"role\": \"user\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login User / Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"vaishnavi@gmail.com\",\n  \"password\": \"1503\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Password Management",
+      "item": [
+        {
+          "name": "Forgot / Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/forget/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "forget",
+                "create"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/event/get-all-events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "get-all-events"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_name\": \"Summer Music Fest 2026\",\n  \"category\": \"Concert\",\n  \"start_date\": \"2026-09-15\",\n  \"end_date\": \"2026-09-17\",\n  \"location\": \"Bangalore Palace Grounds\",\n  \"price\": 1200,\n  \"image\": \"home1.jpg\",\n  \"description\": \"3 days of live performances, food stalls, and music experiences.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/event/create-event",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "create-event"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/event/get-event/:event_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "get-event",
+                ":event_id"
+              ],
+              "variable": [
+                {
+                  "key": "event_id",
+                  "value": "EVENT_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_name\": \"Summer Music Fest 2026 - Extended\",\n  \"category\": \"Concert & Food\",\n  \"price\": 1500,\n  \"location\": \"Bangalore Grounds\",\n  \"description\": \"Updated event description with additional stage performances.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/event/update-event/:event_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "update-event",
+                ":event_id"
+              ],
+              "variable": [
+                {
+                  "key": "event_id",
+                  "value": "EVENT_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/event/remove-event/:event_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "remove-event",
+                ":event_id"
+              ],
+              "variable": [
+                {
+                  "key": "event_id",
+                  "value": "EVENT_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Event / Gallery Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/event/file-upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "file-upload"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "item": [
+        {
+          "name": "Get All Gallery",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gallery/get-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gallery",
+                "get-all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Gallery Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Royal Wedding Reception Stage\",\n  \"category\": \"Wedding\",\n  \"image\": \"gallery1.jpg\",\n  \"description\": \"Grand backdrop with crystal chandeliers and floral arches.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gallery/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gallery",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Gallery By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gallery/get-single/:gallery_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gallery",
+                "get-single",
+                ":gallery_id"
+              ],
+              "variable": [
+                {
+                  "key": "gallery_id",
+                  "value": "GALLERY_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Gallery Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Royal Wedding Stage (Updated)\",\n  \"category\": \"Luxury Wedding\",\n  \"description\": \"Updated floral decor description.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gallery/update-gallery/:gallery_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gallery",
+                "update-gallery",
+                ":gallery_id"
+              ],
+              "variable": [
+                {
+                  "key": "gallery_id",
+                  "value": "GALLERY_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Gallery Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gallery/delete/:gallery_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gallery",
+                "delete",
+                ":gallery_id"
+              ],
+              "variable": [
+                {
+                  "key": "gallery_id",
+                  "value": "GALLERY_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contact & Inquiries",
+      "item": [
+        {
+          "name": "Send Contact Message / Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vaishnavi\",\n  \"email\": \"vaishnavi@example.com\",\n  \"number\": \"+91 9876543210\",\n  \"subject\": \"Wedding Planning Inquiry\",\n  \"message\": \"We are planning a wedding for December 2026 in Bangalore with around 400 guests. Please contact us with packages.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/email/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "email",
+                "send"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Inquiries (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/email/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "email",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Inquiry (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/email/delete/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "email",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "INQUIRY_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
