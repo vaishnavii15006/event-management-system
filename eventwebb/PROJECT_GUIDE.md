@@ -16,26 +16,26 @@ This project is a fully functional, bug-free, end-to-end Event Management Web Ap
 ```
 eventwebb/ (Backend API - Port 4000)
 +-- config/
-¦   +-- dbConnnection.js    # MongoDB Atlas connection & error handling
-¦   +-- upload.js           # Multer configuration for file & image uploads
+Â¦   +-- dbConnnection.js    # MongoDB Atlas connection & error handling
+Â¦   +-- upload.js           # Multer configuration for file & image uploads
 +-- controller/
-¦   +-- authController.js   # User Register, Login (email or username), Role check
-¦   +-- eventController.js  # Full CRUD for events & file uploads
-¦   +-- galleryController.js# Full CRUD for gallery photos
-¦   +-- forgetController.js # Password reset with bcrypt hashing
-¦   +-- emailController.js  # Customer contact form submissions & inquiries
+Â¦   +-- authController.js   # User Register, Login (email or username), Role check
+Â¦   +-- eventController.js  # Full CRUD for events & file uploads
+Â¦   +-- galleryController.js# Full CRUD for gallery photos
+Â¦   +-- forgetController.js # Password reset with bcrypt hashing
+Â¦   +-- emailController.js  # Customer contact form submissions & inquiries
 +-- model/
-¦   +-- authModel.js        # User credentials & roles schema
-¦   +-- eventModal.js       # Event schema (dates, location, price, image)
-¦   +-- galleryModal.js     # Gallery photo schema
-¦   +-- models/
-¦       +-- emailModel.js   # Customer contact message schema
+Â¦   +-- authModel.js        # User credentials & roles schema
+Â¦   +-- eventModal.js       # Event schema (dates, location, price, image)
+Â¦   +-- galleryModal.js     # Gallery photo schema
+Â¦   +-- models/
+Â¦       +-- emailModel.js   # Customer contact message schema
 +-- route/
-¦   +-- authRouter.js       # /auth/register, /auth/login
-¦   +-- eventRouter.js      # /event/create-event, /get-all-events, /get-event/:id, /update-event/:id, /remove-event/:id, /file-upload
-¦   +-- galleryRouter.js    # /gallery/create, /get-all, /get-single/:id, /update-gallery/:id, /delete/:id
-¦   +-- forgetRouter.js     # /forget/create
-¦   +-- emailRouter.js      # /email/send, /email/all, /email/delete/:id
+Â¦   +-- authRouter.js       # /auth/register, /auth/login
+Â¦   +-- eventRouter.js      # /event/create-event, /get-all-events, /get-event/:id, /update-event/:id, /remove-event/:id, /file-upload
+Â¦   +-- galleryRouter.js    # /gallery/create, /get-all, /get-single/:id, /update-gallery/:id, /delete/:id
+Â¦   +-- forgetRouter.js     # /forget/create
+Â¦   +-- emailRouter.js      # /email/send, /email/all, /email/delete/:id
 +-- uploads/                # Directory for uploaded images
 +-- .env                    # Environment configuration (MongoDB Atlas URL, Port)
 +-- .env.example            # Sample environment template
@@ -75,8 +75,8 @@ modpro/ (Frontend Web Application)
 6. Paste your string into `eventwebb/.env`:
    ```env
    PORT=4000
-   MONGO_URL=mongodb+srv://admin:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/events-management?retryWrites=true&w=majority
-   ```
+   mongodb+srv://<username>:<password>@<cluster-url>/<database>   
+```
 
 ---
 
