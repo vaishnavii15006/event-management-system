@@ -122,7 +122,7 @@ const loginController = async (req, res) => {
 
     if (!user) {
       // Admin fallback credentials
-      if (loginIdentifier.toLowerCase() === 'vaishnavi@gmail.com' && password === '1503') {
+      if (loginIdentifier.toLowerCase() === 'vaishnavi@gmail.com' && password === '####') {
         return res.status(200).json({
           success: true,
           message: "Admin Login Successfully",
@@ -171,4 +171,4 @@ const loginController = async (req, res) => {
 };
 
 module.exports = { registerController, loginController };
-
+
